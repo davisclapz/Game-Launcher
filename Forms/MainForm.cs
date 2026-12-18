@@ -1,9 +1,12 @@
 using GameLauncher.Models;
+using System.Data;
+using MySql.Data.MySqlClient;
 
 namespace GameLauncher.Forms
 {
     public partial class MainForm : Form
     {
+        private string connectionString = "server=localhost;user id=root;password=;database=gamelauncher";
         public MainForm()
         {
             InitializeComponent();
@@ -14,17 +17,35 @@ namespace GameLauncher.Forms
             BestandAnzeigen();
         }
 
-        // liefert alle verwalteten Spiele
         private List<Spiel> SpieleLaden()
         {
             List<Spiel> spiele = new List<Spiel>();
-            spiele.Add(new Spiel { Id = 1, Name = "BiG D Mansion 2", Pfad = @"C:\Spiele\BDM\bdm.exe" });
-            spiele.Add(new Spiel { Id = 2, Name = "Roblox", Pfad = @"C:\Spiele\Robloxx\rob.exe" });
-            spiele.Add(new Spiel { Id = 3, Name = "Fortnite", Pfad = @"C:\Spiele\Fortnitee\fn.exe" });
+
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+
+                MySqlCommand command = new MySqlCommand("SELECT * FROM spiel ORDER BY name;", connection);
+                MySqlDataAdapter adapter = new MySqlDataAdapter(command);
+
+                DataTable tabelle = new DataTable();
+                adapter.Fill(tabelle);
+
+                // aus jeder zeile ein spiel-Objekt machen
+                foreach (DataRow zeile in tabelle.Rows)
+                {
+                    Spiel spiel = new Spiel();
+                    spiel.Id = Convert.ToInt32(zeile["id"]);
+                    spiel.Name = zeile["name"].ToString();
+                    spiel.Pfad = zeile["pfad"].ToString();
+                    spiele.Add(spiel);
+                }
+            }
+
             return spiele;
         }
 
-       
+
         private void BestandAnzeigen()
         {
             // alte Einträge entfernen damit nur verwaltete Spiele angezeigt werden

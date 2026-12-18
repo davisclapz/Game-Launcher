@@ -10,4 +10,8 @@
     <AssemblyName>GameLauncher</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+
 </Project>
