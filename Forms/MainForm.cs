@@ -134,5 +134,22 @@ namespace GameLauncher.Forms
                 BestandAnzeigen();
             }
         }
+        
+        private void EntfernenButton_Click(object sender, EventArgs e)
+        {
+            Spiel? spiel = AusgewaehltesSpiel(); //Spiel kann null sein, wenn keins gewählt wurde
+            if (spiel == null)
+            {
+                MessageBox.Show("Bitte zuerst ein Spiel auswählen.");
+                return;
+            }
+
+            DialogResult antwort = MessageBox.Show("Soll " + spiel.Name + " entfernt werden?", "Spiel entfernen", MessageBoxButtons.YesNo);
+            if (antwort == DialogResult.Yes)
+            {
+                datenbank.SpielEntfernen(spiel.Id);
+                BestandAnzeigen();
+            }
+        }
     }
 }

@@ -37,6 +37,7 @@ namespace GameLauncher.Forms
             this.FavoritSpalte = new System.Windows.Forms.ColumnHeader();
             this.TitelSpalte = new System.Windows.Forms.ColumnHeader();
             this.HinzufuegenButton = new System.Windows.Forms.Button();
+            this.EntfernenButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             //
             // TitelLabel
@@ -133,6 +134,21 @@ namespace GameLauncher.Forms
             this.HinzufuegenButton.Text = "+  Spiel hinzufügen";
             this.HinzufuegenButton.UseVisualStyleBackColor = false;
             this.HinzufuegenButton.Click += new System.EventHandler(this.HinzufuegenButton_Click);
+            //
+            // EntfernenButton
+            //
+            this.EntfernenButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.EntfernenButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(66)))), ((int)(((byte)(82)))));
+            this.EntfernenButton.FlatAppearance.BorderSize = 0;
+            this.EntfernenButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.EntfernenButton.ForeColor = System.Drawing.Color.White;
+            this.EntfernenButton.Location = new System.Drawing.Point(348, 510);
+            this.EntfernenButton.Name = "EntfernenButton";
+            this.EntfernenButton.Size = new System.Drawing.Size(160, 38);
+            this.EntfernenButton.TabIndex = 5;
+            this.EntfernenButton.Text = "Entfernen";
+            this.EntfernenButton.UseVisualStyleBackColor = false;
+            this.EntfernenButton.Click += new System.EventHandler(this.EntfernenButton_Click);
             // 
             // MainForm
             // 
@@ -147,6 +163,7 @@ namespace GameLauncher.Forms
             this.Controls.Add(this.AbsteigendCheckBox);
             this.Controls.Add(this.SpieleListView);
             this.Controls.Add(this.HinzufuegenButton);
+            this.Controls.Add(this.EntfernenButton);
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(226)))), ((int)(((byte)(232)))));
             this.MinimumSize = new System.Drawing.Size(860, 520);
             this.Name = "MainForm";
@@ -169,5 +186,6 @@ namespace GameLauncher.Forms
         private ColumnHeader FavoritSpalte;
         private ColumnHeader TitelSpalte;
         private Button HinzufuegenButton;
+        private Button EntfernenButton;
     }
 }
