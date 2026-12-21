@@ -13,7 +13,9 @@ CREATE TABLE spiel (
   kategorie          VARCHAR(50)  NOT NULL DEFAULT '',
   publisher          VARCHAR(100) NOT NULL DEFAULT '',
   usk                INT          NOT NULL DEFAULT 0,
-  favorit            BOOLEAN      NOT NULL DEFAULT FALSE
+  favorit            BOOLEAN      NOT NULL DEFAULT FALSE,
+  -- jedes Programm nur einmal in der Bibliothek
+  UNIQUE (pfad)
 );
 
 -- Testdaten: Programme, die es auf jedem Windows-PC gibt, damit "Spiel starten" testbar ist

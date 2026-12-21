@@ -49,10 +49,15 @@ namespace GameLauncher.Forms
                 FehlerZeigen("Bitte einen Titel eingeben.", NameTextBox);
                 return;
             }
-            // nur installierte Spiele: die Datei muss es wirklich geben
+            // nur installierte Spiele: die Datei muss es wirklich geben und ein Programm sein
             if (!File.Exists(pfad))
             {
                 FehlerZeigen("Unter diesem Pfad gibt es keine Datei. Nur installierte Spiele können hinzugefügt werden.", PfadTextBox);
+                return;
+            }
+            if (!string.Equals(Path.GetExtension(pfad), ".exe", StringComparison.OrdinalIgnoreCase))
+            {
+                FehlerZeigen("Bitte eine Programmdatei (.exe) auswählen.", PfadTextBox);
                 return;
             }
             Spiel spiel = new Spiel();

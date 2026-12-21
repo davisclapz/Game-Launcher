@@ -32,6 +32,13 @@ namespace GameLauncher.Forms
                 MessageBox.Show("Die Datenbank ist nicht erreichbar. Läuft MySQL?\n\n" + ex.Message,
                     "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            catch (Exception ex)
+            {
+                // z.B. ein ungültiges Datum in der Tabelle
+                geladeneSpiele = new List<Spiel>();
+                MessageBox.Show("Die Spiele konnten nicht gelesen werden.\n\n" + ex.Message,
+                    "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             ListeAnzeigen();
         }
         // Füllt die ListView aus geladeneSpiele: erst Suche, dann Sortierung.
@@ -109,6 +116,13 @@ namespace GameLauncher.Forms
                 Spiel neu = dialog.NeuesSpiel;
                 try
                 {
+                    // dasselbe Programm nicht doppelt aufnehmen
+                    if (datenbank.PfadVorhanden(neu.Pfad))
+                    {
+                        MessageBox.Show("Dieses Spiel ist schon in der Bibliothek.", "Hinweis",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
                     datenbank.SpielHinzufuegen(neu);
                 }
                 catch (MySqlException ex)

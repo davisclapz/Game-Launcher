@@ -56,6 +56,17 @@ namespace GameLauncher.Models
                 command.ExecuteNonQuery();
             }
         }
+        // Prüft, ob dieses Programm schon in der Bibliothek ist
+        public bool PfadVorhanden(string pfad)
+        {
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                connection.Open();
+                MySqlCommand command = new MySqlCommand("SELECT COUNT(*) FROM spiel WHERE pfad = @pfad;", connection);
+                command.Parameters.AddWithValue("@pfad", pfad);
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
+        }
         public void SpielEntfernen(int id)
         {
             using (MySqlConnection connection = new MySqlConnection(connectionString))
