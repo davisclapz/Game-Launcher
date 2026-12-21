@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using GameLauncher.Models;
 using MySql.Data.MySqlClient;
 
@@ -150,6 +152,29 @@ namespace GameLauncher.Forms
                 datenbank.SpielEntfernen(spiel.Id);
                 BestandAnzeigen();
             }
+        }
+        // das ausgewählte Spiel starten
+        private void SpielenButton_Click(object sender, EventArgs e)
+        {
+            Spiel? spiel = AusgewaehltesSpiel();
+            if (spiel == null)
+            {
+                MessageBox.Show("Bitte zuerst ein Spiel auswählen.");
+                return;
+            }
+
+            try
+            {
+                Process.Start(new ProcessStartInfo(spiel.Pfad) { UseShellExecute = true });
+            }
+            catch (Win32Exception)
+            {
+                MessageBox.Show("Das Spiel wurde nicht gefunden:\n" + spiel.Pfad);
+                return;
+            }
+
+            datenbank.ZuletztGespieltSetzen(spiel.Id);
+            BestandAnzeigen();
         }
     }
 }

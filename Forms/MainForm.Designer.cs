@@ -28,150 +28,179 @@ namespace GameLauncher.Forms
         /// </summary>
         private void InitializeComponent()
         {
-            this.TitelLabel = new System.Windows.Forms.Label();
-            this.AnzahlLabel = new System.Windows.Forms.Label();
-            this.SortierenLabel = new System.Windows.Forms.Label();
-            this.SortierenComboBox = new System.Windows.Forms.ComboBox();
-            this.AbsteigendCheckBox = new System.Windows.Forms.CheckBox();
-            this.SpieleListView = new System.Windows.Forms.ListView();
-            this.FavoritSpalte = new System.Windows.Forms.ColumnHeader();
-            this.TitelSpalte = new System.Windows.Forms.ColumnHeader();
-            this.HinzufuegenButton = new System.Windows.Forms.Button();
-            this.EntfernenButton = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-            //
+            TitelLabel = new Label();
+            AnzahlLabel = new Label();
+            SortierenLabel = new Label();
+            SortierenComboBox = new ComboBox();
+            AbsteigendCheckBox = new CheckBox();
+            SpieleListView = new ListView();
+            FavoritSpalte = new ColumnHeader();
+            TitelSpalte = new ColumnHeader();
+            HinzufuegenButton = new Button();
+            EntfernenButton = new Button();
+            SpielenButton = new Button();
+            SuspendLayout();
+            // 
             // TitelLabel
-            //
-            this.TitelLabel.AutoSize = true;
-            this.TitelLabel.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-            this.TitelLabel.Location = new System.Drawing.Point(12, 9);
-            this.TitelLabel.Name = "TitelLabel";
-            this.TitelLabel.Text = "Bibliothek";
-            //
+            // 
+            TitelLabel.AutoSize = true;
+            TitelLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            TitelLabel.Location = new Point(15, 11);
+            TitelLabel.Margin = new Padding(4, 0, 4, 0);
+            TitelLabel.Name = "TitelLabel";
+            TitelLabel.Size = new Size(174, 45);
+            TitelLabel.TabIndex = 0;
+            TitelLabel.Text = "Bibliothek";
+            // 
             // AnzahlLabel
-            //
-            this.AnzahlLabel.AutoSize = true;
-            this.AnzahlLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(140)))), ((int)(((byte)(152)))), ((int)(((byte)(166)))));
-            this.AnzahlLabel.Location = new System.Drawing.Point(160, 21);
-            this.AnzahlLabel.Name = "AnzahlLabel";
-            this.AnzahlLabel.Text = "0 Spiele";
-            //
+            // 
+            AnzahlLabel.AutoSize = true;
+            AnzahlLabel.ForeColor = Color.FromArgb(140, 152, 166);
+            AnzahlLabel.Location = new Point(200, 26);
+            AnzahlLabel.Margin = new Padding(4, 0, 4, 0);
+            AnzahlLabel.Name = "AnzahlLabel";
+            AnzahlLabel.Size = new Size(74, 25);
+            AnzahlLabel.TabIndex = 1;
+            AnzahlLabel.Text = "0 Spiele";
+            // 
             // SortierenLabel
-            //
-            this.SortierenLabel.AutoSize = true;
-            this.SortierenLabel.Location = new System.Drawing.Point(330, 59);
-            this.SortierenLabel.Name = "SortierenLabel";
-            this.SortierenLabel.Text = "Sortieren nach";
-            //
+            // 
+            SortierenLabel.AutoSize = true;
+            SortierenLabel.Location = new Point(412, 74);
+            SortierenLabel.Margin = new Padding(4, 0, 4, 0);
+            SortierenLabel.Name = "SortierenLabel";
+            SortierenLabel.Size = new Size(125, 25);
+            SortierenLabel.TabIndex = 2;
+            SortierenLabel.Text = "Sortieren nach";
+            // 
             // SortierenComboBox
-            //
-            this.SortierenComboBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(42)))), ((int)(((byte)(54)))), ((int)(((byte)(68)))));
-            this.SortierenComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.SortierenComboBox.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.SortierenComboBox.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(226)))), ((int)(((byte)(232)))));
-            this.SortierenComboBox.Location = new System.Drawing.Point(445, 55);
-            this.SortierenComboBox.Name = "SortierenComboBox";
-            this.SortierenComboBox.Size = new System.Drawing.Size(180, 28);
-            this.SortierenComboBox.TabIndex = 1;
-            this.SortierenComboBox.SelectedIndexChanged += new System.EventHandler(this.SortierenComboBox_SelectedIndexChanged);
-            //
+            // 
+            SortierenComboBox.BackColor = Color.FromArgb(42, 54, 68);
+            SortierenComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            SortierenComboBox.FlatStyle = FlatStyle.Flat;
+            SortierenComboBox.ForeColor = Color.FromArgb(220, 226, 232);
+            SortierenComboBox.Location = new Point(556, 69);
+            SortierenComboBox.Margin = new Padding(4, 4, 4, 4);
+            SortierenComboBox.Name = "SortierenComboBox";
+            SortierenComboBox.Size = new Size(224, 33);
+            SortierenComboBox.TabIndex = 1;
+            SortierenComboBox.SelectedIndexChanged += SortierenComboBox_SelectedIndexChanged;
+            // 
             // AbsteigendCheckBox
-            //
-            this.AbsteigendCheckBox.AutoSize = true;
-            this.AbsteigendCheckBox.Location = new System.Drawing.Point(637, 57);
-            this.AbsteigendCheckBox.Name = "AbsteigendCheckBox";
-            this.AbsteigendCheckBox.TabIndex = 2;
-            this.AbsteigendCheckBox.Text = "absteigend";
-            this.AbsteigendCheckBox.UseVisualStyleBackColor = false;
-            this.AbsteigendCheckBox.CheckedChanged += new System.EventHandler(this.AbsteigendCheckBox_CheckedChanged);
-            //
+            // 
+            AbsteigendCheckBox.AutoSize = true;
+            AbsteigendCheckBox.Location = new Point(796, 71);
+            AbsteigendCheckBox.Margin = new Padding(4, 4, 4, 4);
+            AbsteigendCheckBox.Name = "AbsteigendCheckBox";
+            AbsteigendCheckBox.Size = new Size(126, 29);
+            AbsteigendCheckBox.TabIndex = 2;
+            AbsteigendCheckBox.Text = "absteigend";
+            AbsteigendCheckBox.UseVisualStyleBackColor = false;
+            AbsteigendCheckBox.CheckedChanged += AbsteigendCheckBox_CheckedChanged;
+            // 
             // SpieleListView
-            //
-            this.SpieleListView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.SpieleListView.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(42)))), ((int)(((byte)(54)))));
-            this.SpieleListView.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.SpieleListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.FavoritSpalte,
-            this.TitelSpalte});
-            this.SpieleListView.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-            this.SpieleListView.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(226)))), ((int)(((byte)(232)))));
-            this.SpieleListView.FullRowSelect = true;
-            this.SpieleListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
-            this.SpieleListView.HideSelection = false;
-            this.SpieleListView.Location = new System.Drawing.Point(12, 95);
-            this.SpieleListView.MultiSelect = false;
-            this.SpieleListView.Name = "SpieleListView";
-            this.SpieleListView.Size = new System.Drawing.Size(876, 400);
-            this.SpieleListView.TabIndex = 3;
-            this.SpieleListView.UseCompatibleStateImageBehavior = false;
-            this.SpieleListView.View = System.Windows.Forms.View.Details;
-            this.SpieleListView.SelectedIndexChanged += new System.EventHandler(this.SpieleListView_SelectedIndexChanged);
-            this.SpieleListView.Resize += new System.EventHandler(this.SpieleListView_Resize);
-            //
+            // 
+            SpieleListView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            SpieleListView.BackColor = Color.FromArgb(32, 42, 54);
+            SpieleListView.BorderStyle = BorderStyle.None;
+            SpieleListView.Columns.AddRange(new ColumnHeader[] { FavoritSpalte, TitelSpalte });
+            SpieleListView.Font = new Font("Segoe UI", 11F);
+            SpieleListView.ForeColor = Color.FromArgb(220, 226, 232);
+            SpieleListView.FullRowSelect = true;
+            SpieleListView.HeaderStyle = ColumnHeaderStyle.None;
+            SpieleListView.Location = new Point(15, 119);
+            SpieleListView.Margin = new Padding(4, 4, 4, 4);
+            SpieleListView.MultiSelect = false;
+            SpieleListView.Name = "SpieleListView";
+            SpieleListView.Size = new Size(1095, 500);
+            SpieleListView.TabIndex = 3;
+            SpieleListView.UseCompatibleStateImageBehavior = false;
+            SpieleListView.View = View.Details;
+            SpieleListView.SelectedIndexChanged += SpieleListView_SelectedIndexChanged;
+            SpieleListView.Resize += SpieleListView_Resize;
+            // 
             // FavoritSpalte
-            //
-            this.FavoritSpalte.Text = "";
-            this.FavoritSpalte.Width = 34;
-            //
+            // 
+            FavoritSpalte.Text = "";
+            FavoritSpalte.Width = 34;
+            // 
             // TitelSpalte
-            //
-            this.TitelSpalte.Text = "Titel";
-            this.TitelSpalte.Width = 480;
-            //
+            // 
+            TitelSpalte.Text = "Titel";
+            TitelSpalte.Width = 480;
+            // 
             // HinzufuegenButton
-            //
-            this.HinzufuegenButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.HinzufuegenButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(76)))), ((int)(((byte)(140)))), ((int)(((byte)(220)))));
-            this.HinzufuegenButton.FlatAppearance.BorderSize = 0;
-            this.HinzufuegenButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.HinzufuegenButton.ForeColor = System.Drawing.Color.White;
-            this.HinzufuegenButton.Location = new System.Drawing.Point(12, 510);
-            this.HinzufuegenButton.Name = "HinzufuegenButton";
-            this.HinzufuegenButton.Size = new System.Drawing.Size(160, 38);
-            this.HinzufuegenButton.TabIndex = 4;
-            this.HinzufuegenButton.Text = "+  Spiel hinzufügen";
-            this.HinzufuegenButton.UseVisualStyleBackColor = false;
-            this.HinzufuegenButton.Click += new System.EventHandler(this.HinzufuegenButton_Click);
-            //
+            // 
+            HinzufuegenButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            HinzufuegenButton.BackColor = Color.FromArgb(76, 140, 220);
+            HinzufuegenButton.FlatAppearance.BorderSize = 0;
+            HinzufuegenButton.FlatStyle = FlatStyle.Flat;
+            HinzufuegenButton.ForeColor = Color.White;
+            HinzufuegenButton.Location = new Point(15, 638);
+            HinzufuegenButton.Margin = new Padding(4, 4, 4, 4);
+            HinzufuegenButton.Name = "HinzufuegenButton";
+            HinzufuegenButton.Size = new Size(200, 48);
+            HinzufuegenButton.TabIndex = 4;
+            HinzufuegenButton.Text = "+  Spiel hinzufügen";
+            HinzufuegenButton.UseVisualStyleBackColor = false;
+            HinzufuegenButton.Click += HinzufuegenButton_Click;
+            // 
             // EntfernenButton
-            //
-            this.EntfernenButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.EntfernenButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(66)))), ((int)(((byte)(82)))));
-            this.EntfernenButton.FlatAppearance.BorderSize = 0;
-            this.EntfernenButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.EntfernenButton.ForeColor = System.Drawing.Color.White;
-            this.EntfernenButton.Location = new System.Drawing.Point(348, 510);
-            this.EntfernenButton.Name = "EntfernenButton";
-            this.EntfernenButton.Size = new System.Drawing.Size(160, 38);
-            this.EntfernenButton.TabIndex = 5;
-            this.EntfernenButton.Text = "Entfernen";
-            this.EntfernenButton.UseVisualStyleBackColor = false;
-            this.EntfernenButton.Click += new System.EventHandler(this.EntfernenButton_Click);
+            // 
+            EntfernenButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            EntfernenButton.BackColor = Color.FromArgb(52, 66, 82);
+            EntfernenButton.FlatAppearance.BorderSize = 0;
+            EntfernenButton.FlatStyle = FlatStyle.Flat;
+            EntfernenButton.ForeColor = Color.White;
+            EntfernenButton.Location = new Point(239, 639);
+            EntfernenButton.Margin = new Padding(4, 4, 4, 4);
+            EntfernenButton.Name = "EntfernenButton";
+            EntfernenButton.Size = new Size(200, 48);
+            EntfernenButton.TabIndex = 5;
+            EntfernenButton.Text = "Entfernen";
+            EntfernenButton.UseVisualStyleBackColor = false;
+            EntfernenButton.Click += EntfernenButton_Click;
+            // 
+            // SpielenButton
+            // 
+            SpielenButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            SpielenButton.BackColor = Color.FromArgb(70, 150, 60);
+            SpielenButton.FlatAppearance.BorderSize = 0;
+            SpielenButton.FlatStyle = FlatStyle.Flat;
+            SpielenButton.ForeColor = Color.White;
+            SpielenButton.Location = new Point(910, 638);
+            SpielenButton.Margin = new Padding(4, 4, 4, 4);
+            SpielenButton.Name = "SpielenButton";
+            SpielenButton.Size = new Size(200, 48);
+            SpielenButton.TabIndex = 6;
+            SpielenButton.Text = "▶  Spielen";
+            SpielenButton.UseVisualStyleBackColor = false;
+            SpielenButton.Click += SpielenButton_Click;
             // 
             // MainForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(23)))), ((int)(((byte)(29)))), ((int)(((byte)(37)))));
-            this.ClientSize = new System.Drawing.Size(900, 560);
-            this.Controls.Add(this.TitelLabel);
-            this.Controls.Add(this.AnzahlLabel);
-            this.Controls.Add(this.SortierenLabel);
-            this.Controls.Add(this.SortierenComboBox);
-            this.Controls.Add(this.AbsteigendCheckBox);
-            this.Controls.Add(this.SpieleListView);
-            this.Controls.Add(this.HinzufuegenButton);
-            this.Controls.Add(this.EntfernenButton);
-            this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(226)))), ((int)(((byte)(232)))));
-            this.MinimumSize = new System.Drawing.Size(860, 520);
-            this.Name = "MainForm";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Universal Game-Launcher";
-            this.Load += new System.EventHandler(this.MainForm_Load);
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(23, 29, 37);
+            ClientSize = new Size(1125, 700);
+            Controls.Add(TitelLabel);
+            Controls.Add(AnzahlLabel);
+            Controls.Add(SortierenLabel);
+            Controls.Add(SortierenComboBox);
+            Controls.Add(AbsteigendCheckBox);
+            Controls.Add(SpieleListView);
+            Controls.Add(HinzufuegenButton);
+            Controls.Add(EntfernenButton);
+            Controls.Add(SpielenButton);
+            ForeColor = Color.FromArgb(220, 226, 232);
+            Margin = new Padding(4, 4, 4, 4);
+            MinimumSize = new Size(1070, 636);
+            Name = "MainForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Universal Game-Launcher";
+            Load += MainForm_Load;
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
@@ -187,5 +216,6 @@ namespace GameLauncher.Forms
         private ColumnHeader TitelSpalte;
         private Button HinzufuegenButton;
         private Button EntfernenButton;
+        private Button SpielenButton;
     }
 }
