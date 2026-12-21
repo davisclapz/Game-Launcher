@@ -6,36 +6,65 @@ namespace GameLauncher.Forms
     public partial class MainForm : Form
     {
         private readonly SpielDatenbank datenbank = new SpielDatenbank();
+        // Zuletzt aus der DB geladene Spiele. Suchen und Sortieren arbeiten auf dieser Liste, ohne die DB neu zu fragen.
+        private List<Spiel> geladeneSpiele = new List<Spiel>();
         public MainForm()
         {
             InitializeComponent();
+            SortierenComboBox.Items.AddRange(SpielSortierung.Kriterien);
+            SortierenComboBox.SelectedItem = SpielSortierung.Titel;
         }
         private void MainForm_Load(object sender, EventArgs e)
         {
             BestandAnzeigen();
         }
         // Lädt die Spiele aus der DB neu und zeigt sie an.
-        // Nach jeder Änderung (hinzufügen, entfernen, Favorit) aufrufen.
+        // Nach jeder Änderung (hinzufügen, entfernen, Favorit, starten) aufrufen.
         private void BestandAnzeigen()
         {
-            // alte Einträge entfernen, damit nur verwaltete Spiele angezeigt werden
-            SpieleListView.Items.Clear();
             try
             {
-                // Reihenfolge kommt aus der DB: Favoriten zuerst, dann alphabetisch
-                foreach (Spiel spiel in datenbank.AlleSpieleLaden())
-                {
-                    string anzeige = spiel.Favorit ? "★ " + spiel.Name : spiel.Name;
-                    ListViewItem item = new ListViewItem(anzeige);
-                    item.Tag = spiel;
-                    SpieleListView.Items.Add(item);
-                }
+                geladeneSpiele = datenbank.AlleSpieleLaden();
             }
             catch (MySqlException ex)
             {
+                geladeneSpiele = new List<Spiel>();
                 MessageBox.Show("Die Datenbank ist nicht erreichbar. Läuft MySQL?\n\n" + ex.Message,
                     "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            ListeAnzeigen();
+        }
+        // Füllt die ListView aus geladeneSpiele: erst Suche, dann Sortierung.
+        // Die Auswahl bleibt erhalten, solange das Spiel noch angezeigt wird.
+        private void ListeAnzeigen()
+        {
+            int? ausgewaehlteId = AusgewaehltesSpiel()?.Id;
+            IEnumerable<Spiel> spiele = geladeneSpiele;
+            // hier kommt die Suche hin (User Story 8): nur Spiele mit dem Suchtext im Titel behalten
+            string kriterium = SortierenComboBox.SelectedItem as string ?? SpielSortierung.Titel;
+            spiele = SpielSortierung.Sortieren(spiele, kriterium, AbsteigendCheckBox.Checked);
+            SpieleListView.BeginUpdate();
+            SpieleListView.Items.Clear();
+            foreach (Spiel spiel in spiele)
+            {
+                // erste Spalte: Stern bei Favoriten, zweite Spalte: Titel
+                ListViewItem item = new ListViewItem(spiel.Favorit ? "★" : "");
+                item.SubItems.Add(spiel.Name);
+                item.Tag = spiel;
+                if (spiel.Favorit)
+                {
+                    item.ForeColor = Farben.Favorit;
+                }
+                SpieleListView.Items.Add(item);
+                if (spiel.Id == ausgewaehlteId)
+                {
+                    item.Selected = true;
+                    item.EnsureVisible();
+                }
+            }
+            SpieleListView.EndUpdate();
+            AnzahlLabel.Text = SpieleListView.Items.Count == 1 ? "1 Spiel" : SpieleListView.Items.Count + " Spiele";
+            AuswahlAnzeigen();
         }
         // Liefert das in der Liste ausgewählte Spiel, oder null wenn keins ausgewählt ist
         private Spiel? AusgewaehltesSpiel()
@@ -45,6 +74,51 @@ namespace GameLauncher.Forms
                 return null;
             }
             return SpieleListView.SelectedItems[0].Tag as Spiel;
+        }
+        // Wird bei jeder Änderung der Auswahl und nach jedem Neuladen aufgerufen.
+        // Hier wird alles aktualisiert, was vom ausgewählten Spiel abhängt (Details, Favorit-Knopf).
+        private void AuswahlAnzeigen()
+        {
+        }
+        private void SpieleListView_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            AuswahlAnzeigen();
+        }
+        // Titelspalte füllt immer die ganze Breite der Liste
+        private void SpieleListView_Resize(object sender, EventArgs e)
+        {
+            TitelSpalte.Width = Math.Max(100, SpieleListView.ClientSize.Width - FavoritSpalte.Width);
+        }
+        private void SortierenComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ListeAnzeigen();
+        }
+        private void AbsteigendCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            ListeAnzeigen();
+        }
+        // User Story 2: ein installiertes Spiel aufnehmen
+        private void HinzufuegenButton_Click(object sender, EventArgs e)
+        {
+            using (SpielHinzufuegenForm dialog = new SpielHinzufuegenForm())
+            {
+                if (dialog.ShowDialog(this) != DialogResult.OK || dialog.NeuesSpiel == null)
+                {
+                    return;
+                }
+                Spiel neu = dialog.NeuesSpiel;
+                try
+                {
+                    datenbank.SpielHinzufuegen(neu);
+                }
+                catch (MySqlException ex)
+                {
+                    MessageBox.Show("Das Spiel konnte nicht gespeichert werden.\n\n" + ex.Message,
+                        "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                BestandAnzeigen();
+            }
         }
     }
 }
