@@ -13,6 +13,7 @@ namespace GameLauncher.Forms
         public MainForm()
         {
             InitializeComponent();
+            FavoritErstellen();
             SortierenComboBox.Items.AddRange(SpielSortierung.Kriterien);
             SortierenComboBox.SelectedItem = SpielSortierung.Titel;
         }
@@ -115,6 +116,39 @@ namespace GameLauncher.Forms
 
             DetailsPanel.Controls.Add(DetailsTextBox);
             Controls.Add(DetailsPanel);
+        }
+
+        //Favorit
+        private readonly Button FavoritButton = new Button();
+
+        private void FavoritErstellen()
+        {
+            // Maße aus der Aufgabe auf den Bildschirm umrechnen
+            int X(int wert) => (int)(wert * ClientSize.Width / 900f);
+
+            // rechts neben "Entfernen", damit sich die Knöpfe nicht überdecken
+            FavoritButton.SetBounds(EntfernenButton.Right + X(12), SpielenButton.Top, X(160), SpielenButton.Height);
+            FavoritButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            FavoritButton.Text = "★  Favorit";
+            FavoritButton.FlatStyle = FlatStyle.Flat;
+            FavoritButton.FlatAppearance.BorderSize = 0;
+            FavoritButton.BackColor = Farben.Knopf;
+            FavoritButton.ForeColor = Color.White;
+            FavoritButton.Click += FavoritButton_Click;
+            Controls.Add(FavoritButton);
+        }
+
+        private void FavoritButton_Click(object? sender, EventArgs e)
+        {
+            Spiel? spiel = AusgewaehltesSpiel();
+            if (spiel == null)
+            {
+                MessageBox.Show("Bitte zuerst ein Spiel auswählen.");
+                return;
+            }
+            // Favorit umschalten und neu laden
+            datenbank.FavoritSetzen(spiel.Id, !spiel.Favorit);
+            BestandAnzeigen();
         }
 
 
