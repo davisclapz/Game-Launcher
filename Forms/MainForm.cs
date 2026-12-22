@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Windows.Forms;
 using GameLauncher.Models;
 using MySql.Data.MySqlClient;
 
@@ -13,7 +14,9 @@ namespace GameLauncher.Forms
         public MainForm()
         {
             InitializeComponent();
+            DetailsErstellen();
             FavoritErstellen();
+            SucheErstellen();
             SortierenComboBox.Items.AddRange(SpielSortierung.Kriterien);
             SortierenComboBox.SelectedItem = SpielSortierung.Titel;
         }
@@ -51,8 +54,23 @@ namespace GameLauncher.Forms
             int? ausgewaehlteId = AusgewaehltesSpiel()?.Id;
             IEnumerable<Spiel> spiele = geladeneSpiele;
             // hier kommt die Suche hin (User Story 8): nur Spiele mit dem Suchtext im Titel behalten
+
+            string suche = SuchTextBox.Text.Trim();
+            if (suche != "")
+            {
+                spiele = spiele.Where(s => s.Name.Contains(suche, StringComparison.CurrentCultureIgnoreCase));
+            }
+
             string kriterium = SortierenComboBox.SelectedItem as string ?? SpielSortierung.Titel;
             spiele = SpielSortierung.Sortieren(spiele, kriterium, AbsteigendCheckBox.Checked);
+
+            // Suche: Titel, die mit dem Suchtext anfangen, zuerst (Favoriten bleiben oben)
+            if (suche != "")
+            {
+                spiele = spiele.OrderByDescending(s => s.Favorit)
+                    .ThenByDescending(s => s.Name.StartsWith(suche, StringComparison.CurrentCultureIgnoreCase));
+            }
+
             SpieleListView.BeginUpdate();
             SpieleListView.Items.Clear();
             foreach (Spiel spiel in spiele)
@@ -97,6 +115,7 @@ namespace GameLauncher.Forms
 
         private void DetailsErstellen()
         {
+            // Liste verkleinern und rechts ein Panel für die Details erstellen
             int X(int wert) => (int)(wert * ClientSize.Width / 900f);
             int Y(int wert) => (int)(wert * ClientSize.Height / 560f);
 
@@ -138,6 +157,27 @@ namespace GameLauncher.Forms
             Controls.Add(FavoritButton);
         }
 
+        //Suche
+        private readonly TextBox SuchTextBox = new TextBox();
+
+        private void SucheErstellen()
+        {
+            // Suchfeld oben links erstellen
+            int X(int wert) => (int)(wert * ClientSize.Width / 900f);
+            int Y(int wert) => (int)(wert * ClientSize.Height / 560f);
+
+            SuchTextBox.SetBounds(X(12), Y(55), X(300), Y(28));
+            SuchTextBox.PlaceholderText = "Spiel suchen...";
+            SuchTextBox.TextChanged += SuchTextBox_TextChanged;
+            Controls.Add(SuchTextBox);
+        }
+
+        private void SuchTextBox_TextChanged(object? sender, EventArgs e)
+        {
+            // bei jeder Eingabe die Liste neu filtern
+            ListeAnzeigen();
+        }
+
         private void FavoritButton_Click(object? sender, EventArgs e)
         {
             Spiel? spiel = AusgewaehltesSpiel();
@@ -151,11 +191,6 @@ namespace GameLauncher.Forms
             BestandAnzeigen();
         }
 
-
-        private void SuchTextBox_TextChanged(object? sender, EventArgs e)
-        {
-            ListeAnzeigen();
-        }
 
         private void SpieleListView_SelectedIndexChanged(object sender, EventArgs e)
         {
