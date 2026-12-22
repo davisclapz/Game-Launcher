@@ -89,6 +89,40 @@ namespace GameLauncher.Forms
         private void AuswahlAnzeigen()
         {
         }
+
+        // Detail-Panel
+        private readonly Panel DetailsPanel = new Panel();
+        private readonly TextBox DetailsTextBox = new TextBox();
+
+        private void DetailsErstellen()
+        {
+            int X(int wert) => (int)(wert * ClientSize.Width / 900f);
+            int Y(int wert) => (int)(wert * ClientSize.Height / 560f);
+
+            SpieleListView.Width = X(560);
+
+            DetailsPanel.SetBounds(X(584), Y(95), X(304), Y(400));
+            DetailsPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            DetailsPanel.BackColor = Farben.Flaeche;
+
+            DetailsTextBox.Dock = DockStyle.Fill;
+            DetailsTextBox.Multiline = true;
+            DetailsTextBox.ReadOnly = true;
+            DetailsTextBox.ScrollBars = ScrollBars.Vertical;
+            DetailsTextBox.BorderStyle = BorderStyle.None;
+            DetailsTextBox.BackColor = Farben.Flaeche;
+            DetailsTextBox.ForeColor = Farben.Text;
+
+            DetailsPanel.Controls.Add(DetailsTextBox);
+            Controls.Add(DetailsPanel);
+        }
+
+
+        private void SuchTextBox_TextChanged(object? sender, EventArgs e)
+        {
+            ListeAnzeigen();
+        }
+
         private void SpieleListView_SelectedIndexChanged(object sender, EventArgs e)
         {
             AuswahlAnzeigen();
