@@ -107,6 +107,25 @@ namespace GameLauncher.Forms
         // Hier wird alles aktualisiert, was vom ausgewählten Spiel abhängt (Details, Favorit-Knopf).
         private void AuswahlAnzeigen()
         {
+            // Details des ausgewählten Spiels anzeigen
+            Spiel? spiel = AusgewaehltesSpiel();
+            if (spiel == null)
+            {
+                // ohne Auswahl bleibt das Feld leer, ohne Hinweis
+                DetailsTextBox.Text = "";
+                return;
+            }
+            DetailsTextBox.Lines = new[]
+            {
+                "Titel: " + spiel.Name, "",
+                "Installiert am: " + spiel.Installationsdatum.ToString("dd.MM.yyyy"), "",
+                // null bedeutet: noch nie gespielt
+                "Zuletzt gespielt: " + (spiel.ZuletztGespielt?.ToString("dd.MM.yyyy HH:mm") ?? "noch nie"), "",
+                "Pfad: " + spiel.Pfad, "",
+                "Kategorie: " + spiel.Kategorie, "",
+                "Publisher: " + spiel.Publisher, "",
+                "USK: " + spiel.Usk
+            };
         }
 
         // Detail-Panel
